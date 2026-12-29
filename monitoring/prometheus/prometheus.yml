@@ -1,0 +1,5 @@
+rule_files: [alerts.yml]
+scrape_configs:
+  - job_name: services
+    static_configs:
+      - targets: ['auth:8000', 'catalog:8000', 'order:8000', 'inventory:8000', 'payment:8000']

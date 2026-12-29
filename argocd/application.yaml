@@ -1,0 +1,11 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: {name: intelliops, namespace: argocd}
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR_USERNAME/intelliops-devops-platform.git  # change this
+    targetRevision: main
+    path: helm/intelliops
+  destination: {server: https://kubernetes.default.svc, namespace: intelliops}
+  syncPolicy: {automated: {prune: true, selfHeal: true}}

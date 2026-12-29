@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt && pytest -q
+      - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.0 git /repo
+      - run: |
+          for s in auth catalog order inventory payment; do
+            docker build -f docker/Dockerfile --build-arg SERVICE=$s-service -t intelliops/$s:${GITHUB_SHA} .
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.3 image --exit-code 1 --severity CRITICAL --ignore-unfixed intelliops/$s:${GITHUB_SHA}
+          done

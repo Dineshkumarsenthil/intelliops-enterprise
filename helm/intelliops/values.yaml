@@ -1,0 +1,3 @@
+tag: local
+replicas: 1
+services: [auth, catalog, order, inventory, payment]

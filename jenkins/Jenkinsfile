@@ -1,0 +1,13 @@
+pipeline {
+  agent any
+  stages {
+    stage('Test') {
+      steps { sh 'python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pytest -q' }
+    }
+    stage('Build') {
+      steps {
+        sh 'for s in auth catalog order inventory payment; do docker build -f docker/Dockerfile --build-arg SERVICE=$s-service -t intelliops/$s:$BUILD_NUMBER .; done'
+      }
+    }
+  }
+}

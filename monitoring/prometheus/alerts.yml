@@ -1,0 +1,9 @@
+groups:
+  - name: services
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+      - alert: ServerErrors
+        expr: sum by (service) (rate(http_requests_total{status=~"5.."}[5m])) > 0.1
+        for: 2m

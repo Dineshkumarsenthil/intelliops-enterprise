@@ -1,0 +1,6 @@
+- hosts: local
+  tasks:
+    - name: Verify required tools
+      command: "{{ item }} --help"
+      loop: [docker, git, kubectl, kind, helm, terraform]
+      changed_when: false
